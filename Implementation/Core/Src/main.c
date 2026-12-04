@@ -27,6 +27,7 @@
 #include "button.h"
 #include "lcd.h"
 #include "fsm_manual.h"
+#include "dht20.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -124,6 +125,7 @@ int main(void)
   SCH_Add_Task(button_reading, 0, 10);  // Đọc nút mỗi 10 ms
   SCH_Add_Task(timer_run, 0, 10);       // Software timer mỗi 10 ms
   SCH_Add_Task(fsm_manual_run, 0, 100); // State machine + LCD mỗi 100 ms
+  SCH_Add_Task(dht20_trigger, 1000, DHT20_PERIOD_MS); // Đọc DHT20 mỗi 2 s (lần đầu sau 1 s)
   ////////////////////////////////////////////////////////////
 
   HAL_TIM_Base_Start_IT(&htim2);        // Bật ngắt TIM2 (10 ms) cho scheduler

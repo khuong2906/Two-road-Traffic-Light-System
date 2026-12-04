@@ -154,6 +154,10 @@ void fsm_tuning_run(){
 				clearTimer6();
 				status = AUTO_GREEN;
 				status1 = AUTO_GREEN;
+				// Hai duong nhap nhay Xanh NGUOC PHA: duong 1 sang, duong 2 tat,
+				// moi lan dao thi doi cho -> khong bao gio 2 duong cung Xanh
+				state_green();
+				state_init1();
 				setTimer6(50);
 				buffer_duration_time = duration_time_of_AUTO_GREEN;
 				mode = MAN_GREEN_MODE;
